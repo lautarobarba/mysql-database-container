@@ -100,27 +100,15 @@ Desde la aplicación (o desde el host) los datos de conexión quedan:
 
 > En MySQL 9.x se eliminó el plugin `mysql_native_password`; los usuarios usan `caching_sha2_password`. Si una aplicación no conecta, verificar que su driver/cliente MySQL esté actualizado.
 
-## Listar bases de datos
+## Ver bases de datos, usuarios y permisos
 
 ```sql
-mysql> SHOW DATABASES;
+mysql> SHOW DATABASES;                                          -- bases de datos
+mysql> SELECT user, host FROM mysql.user ORDER BY user, host;   -- usuarios
+mysql> SHOW GRANTS FOR 'mi_proyecto_user'@'%';                  -- permisos de un usuario
 ```
 
-_`information_schema`, `mysql`, `performance_schema` y `sys` son bases de datos internas de MySQL._
-
-## Listar usuarios
-
-```sql
-mysql> SELECT user, host, plugin, account_locked FROM mysql.user ORDER BY user;
-```
-
-_`mysql.infoschema`, `mysql.session` y `mysql.sys` son usuarios internos de MySQL._
-
-Para ver a qué bases de datos tiene acceso un usuario:
-
-```sql
-mysql> SHOW GRANTS FOR 'mi_proyecto_user'@'%';
-```
+Más consultas (quién tiene acceso a cada base de datos, tamaños, permisos globales, dar/quitar permisos, conexiones activas, etc.) en **[CHEATSHEET.md](CHEATSHEET.md)**.
 
 ## Resetear o actualizar la contraseña de un usuario
 
