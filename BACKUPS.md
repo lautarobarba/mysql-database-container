@@ -364,3 +364,14 @@ $ rm restore/mi_proyecto_db-20261021-0300.sql.gz
 ```
 
 > **Probar la restauración de vez en cuando.** Un backup que nunca se restauró no está probado. Cada algunos meses, restaurar un backup en una instancia de prueba siguiendo estos pasos.
+
+## Backup local diario (activo en vm1)
+
+`backup_local.sh` respalda **todas** las bases del servicio (se detectan solas, no hay que listarlas)
+en `./backups/<db>-AAAAMMDD-HHMM.sql.gz` (permisos 600, solo root), verifica cada archivo
+(gzip íntegro + marca de dump completo), conserva **14 días** y registra todo en `backup.log`.
+
+- Programado en `/etc/cron.d/desarrollosur-backups` (06:00 UTC mysql, 06:10 UTC postgres = 03:00/03:10 ART).
+- Corrida manual: `sudo ./backup_local.sh && tail -n 20 backup.log`
+- Sin envío remoto todavía: para copiar fuera de la VM usar `backup_rsync.sh.example`.
+- Restore probado el 2026-12-03 en un contenedor temporal (tablas y filas idénticas a producción).
